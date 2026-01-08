@@ -112,8 +112,13 @@ public static unsafe class EndianUtils
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static void Swap(UIntPtr* ptr) => *ptr = BinaryPrimitives.ReverseEndianness(*ptr);
 
+    /// <summary>
+    /// Assumes the input endianness is read using the systems byte order 
+    /// </summary>
+    /// <param name="endianness"></param>
+    /// <returns></returns>
     [Pure, MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool ShouldSwap(Endianness endianness) => BitConverter.IsLittleEndian != endianness is Endianness.Little;
+    public static bool ShouldSwap(Endianness endianness) => BitConverter.IsLittleEndian != endianness is Endianness.Big;
 }
 
 [StructLayout(LayoutKind.Explicit)]
