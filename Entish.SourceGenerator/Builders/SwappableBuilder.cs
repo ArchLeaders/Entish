@@ -2,6 +2,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using Entish.SourceGenerator.Extensions;
 using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
 
 namespace Entish.SourceGenerator.Builders;
 
@@ -44,7 +45,7 @@ public class SwappableBuilder(SourceProductionContext context, Compilation compi
 
             namespace {{symbol.ContainingNamespace}};
 
-            public partial struct {{symbol.Name}} : global::Entish.ISwappable<{{symbol.Name}}>
+            {{SyntaxFacts.GetText(symbol.DeclaredAccessibility)}} partial struct {{symbol.Name}} : global::Entish.ISwappable<{{symbol.Name}}>
             {
                 public static unsafe void Swap({{symbol.Name}}* target)
                 {{{swapCode}}
