@@ -60,12 +60,12 @@ public class SwappableBuilder(SourceProductionContext context, Compilation compi
 
     public void WriteStructSwapCode(StringBuilder sb, INamedTypeSymbol symbol, string varName = "target")
     {
-        IEnumerable<IFieldSymbol> fields = symbol
+        var fields = symbol
             .GetMembers()
             .Select(member => (member as IFieldSymbol)!)
             .Where(member => member is not null);
 
-        AttributeData? structLayoutAttribute = symbol
+        var structLayoutAttribute = symbol
             .GetAttributes()
             .FirstOrDefault(attribute => SymbolEqualityComparer.Default.Equals(attribute.AttributeClass, _structLayoutAttribute));
 
@@ -78,14 +78,14 @@ public class SwappableBuilder(SourceProductionContext context, Compilation compi
             fields = fields.PickOptimalFields(_fieldOffsetAttribute);
         }
 
-        foreach (IFieldSymbol field in fields) {
+        foreach (var field in fields) {
             WriteFieldSwapCode(sb, field, varName);
         }
     }
 
     private void WriteFieldSwapCode(StringBuilder sb, IFieldSymbol field, string varName = "target")
     {
-        ITypeSymbol fieldType = field.Type;
+        var fieldType = field.Type;
         
         if (IsSingleByte(fieldType) || field.IsConst) {
             return;

@@ -12,13 +12,13 @@ public class SwappableGenerator : IIncrementalGenerator
 
     public void Initialize(IncrementalGeneratorInitializationContext context)
     {
-        IncrementalValuesProvider<StructDeclarationSyntax> attributedClassProvider = context.SyntaxProvider
+        var attributedClassProvider = context.SyntaxProvider
             .ForAttributeWithMetadataName(AttributeTypeName,
                 predicate: (_, _) => true,
                 transform: (n, _) => (StructDeclarationSyntax)n.TargetNode
             );
 
-        IncrementalValueProvider<(Compilation Left, ImmutableArray<StructDeclarationSyntax> Right)> compilation
+        var compilation
             = context.CompilationProvider.Combine(attributedClassProvider.Collect());
 
         context.RegisterSourceOutput(compilation,
@@ -30,11 +30,11 @@ public class SwappableGenerator : IIncrementalGenerator
     {
         SwappableBuilder builder = new(context, compilation);
 
-        IEnumerable<INamedTypeSymbol> symbols = types
+        var symbols = types
             .Select(x => (compilation.GetSemanticModel(x.SyntaxTree).GetDeclaredSymbol(x) as INamedTypeSymbol)!)
             .Where(x => x is not null);
 
-        foreach (INamedTypeSymbol symbol in symbols) {
+        foreach (var symbol in symbols) {
             builder.GenerateSwappable(symbol);
         }
     }
