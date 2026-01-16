@@ -49,6 +49,40 @@ public static unsafe class EndianUtils
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static void Swap(uint* u32) => *u32 = BinaryPrimitives.ReverseEndianness(*u32);
 
+    /// <summary>
+    /// Swaps the high (0x00FFFFFF) 3 bytes of the input u32.
+    /// </summary>
+    /// <param name="u24">The u24 interpreted value to swap</param>
+    /// <returns></returns>
+    [Pure, MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static uint SwapHighU24(uint u24)
+        => (u24 & 0xFF000000) | ((u24 & 0xFF0000) >> 16) | (u24 & 0xFF00) | ((u24 & 0xFF) << 16);
+
+    /// <inheritdoc cref="SwapHighU24(uint)" />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static void SwapHighU24(ref uint u24, bool isLowBits = false) => u24 = SwapHighU24(u24);
+
+    /// <inheritdoc cref="SwapHighU24(uint)" />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static void SwapHighU24(uint* u24, bool isLowBits = false) => *u24 = SwapHighU24(*u24);
+
+    /// <summary>
+    /// Swaps the low (0xFFFFFF00) 3 bytes of the input u32.
+    /// </summary>
+    /// <param name="u24">The u24 interpreted value to swap</param>
+    /// <returns></returns>
+    [Pure, MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static uint SwapLowU24(uint u24)
+        => (u24 & 0xFF) | ((u24 & 0xFF000000) >> 16) | (u24 & 0xFF0000) | ((u24 & 0xFF00) << 16);
+
+    /// <inheritdoc cref="SwapLowU24(uint)" />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static void SwapLowU24(ref uint u24, bool isLowBits = false) => u24 = SwapHighU24(u24);
+
+    /// <inheritdoc cref="SwapLowU24(uint)" />
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static void SwapLowU24(uint* u24, bool isLowBits = false) => *u24 = SwapHighU24(*u24);
+
     [Pure, MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static int Swap(int s32) => BinaryPrimitives.ReverseEndianness(s32);
 
