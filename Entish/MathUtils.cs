@@ -15,9 +15,9 @@ public static class MathUtils
     /// <returns></returns>
     [Pure]
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static T AlignUp<T>(this T value, T size) where T : ISubtractionOperators<T, T, T>, IModulusOperators<T, T, T>
+    public static T AlignUp<T>(this T value, T size) where T : IAdditionOperators<T, T, T>, ISubtractionOperators<T, T, T>, IModulusOperators<T, T, T>
     {
-        return (size - value % size) % size;
+        return value + (size - value % size) % size;
     }
 
     /// <summary>
@@ -29,8 +29,8 @@ public static class MathUtils
     /// <returns></returns>
     [Pure]
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static T AlignDown<T>(this T value, T size) where T : IUnaryNegationOperators<T, T>, IModulusOperators<T, T, T>
+    public static T AlignDown<T>(this T value, T size) where T : ISubtractionOperators<T, T, T>, IModulusOperators<T, T, T>
     {
-        return -(value % size);
+        return value - value % size;
     }
 }
