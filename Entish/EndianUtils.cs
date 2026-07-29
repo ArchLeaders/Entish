@@ -153,6 +153,18 @@ public static unsafe class EndianUtils
     /// <returns></returns>
     [Pure, MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool ShouldSwap(Endianness endianness) => BitConverter.IsLittleEndian != endianness is Endianness.Big;
+
+    /// <summary>
+    /// Converts a system-interpreted BoM and converts it to a true representation of the endianness 
+    /// </summary>
+    /// <param name="endianness"></param>
+    [Pure]
+    public static Endianness GetEndianness(Endianness endianness)
+        => ShouldSwap(endianness) == BitConverter.IsLittleEndian ? Endianness.Little : Endianness.Big;
+
+    [Pure]
+    public static Endianness GetSystemEndianness()
+        => BitConverter.IsLittleEndian ? Endianness.Little : Endianness.Big;
 }
 
 [StructLayout(LayoutKind.Explicit)]
