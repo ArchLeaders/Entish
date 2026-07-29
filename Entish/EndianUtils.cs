@@ -159,8 +159,8 @@ public static unsafe class EndianUtils
     /// </summary>
     /// <param name="endianness"></param>
     [Pure]
-    public static Endianness GetEndianness(Endianness endianness)
-        => ShouldSwap(endianness) == BitConverter.IsLittleEndian ? Endianness.Little : Endianness.Big;
+    public static Endianness GetTrueEndianness(Endianness endianness)
+        => ShouldSwap(endianness) == BitConverter.IsLittleEndian ? Endianness.Big : Endianness.Little;
 
     [Pure]
     public static Endianness GetSystemEndianness()
